@@ -1,0 +1,21 @@
+# Visual Studio
+.vs/
+*.user
+*.rsuser
+*.suo
+
+# Build output
+bin/
+obj/
+publish/
+
+# NuGet
+packages/
+*.nupkg
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
