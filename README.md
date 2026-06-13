@@ -15,17 +15,15 @@ A lightweight desktop tool for generating organized ARK mod spawn codes.
 
 ## 🖼️ Preview
 
-> Recommended screenshots:
->
-> - Main application window
-> - Excel export preview
-> - Generated TXT/Excel files inside a mod folder
-
+### interface
 <img width="1066" height="753" alt="image" src="https://github.com/user-attachments/assets/c7a07bf3-8fac-44e9-8da0-4ae5c0b86a35" />
 
+### Excel imported
 <img width="1914" height="805" alt="image" src="https://github.com/user-attachments/assets/e93571af-f303-491b-8e86-84c3c6366c3e" />
 
-<img width="259" height="57" alt="image" src="https://github.com/user-attachments/assets/8552caef-b9c9-451d-a74e-3441da713556" />
+### TXT Imported
+<img width="1918" height="964" alt="image" src="https://github.com/user-attachments/assets/b87f9e7b-0156-48bf-8f2f-b304756890b1" />
+
 
 ---
 
