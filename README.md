@@ -5,8 +5,8 @@
 A lightweight desktop tool for generating organized ARK mod spawn codes.
 
 <p>
-  <a href="./README.pt-BR.md">🇧🇷 Português</a> |
   🇺🇸 English
+  <a href="./README.pt-BR.md">🇧🇷 Português</a> |
 </p>
 
 </div>
