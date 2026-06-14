@@ -3,7 +3,7 @@
 # ARKode
 
 <p>
-  <a href="./README.md">🇺🇸 English</a> |
+  <a href="./README.md">🇺🇸 Inglês</a> |
   🇧🇷 Português
 </p>
 
