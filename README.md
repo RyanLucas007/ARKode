@@ -4,7 +4,7 @@
 
 <p>
   🇺🇸 English |
-  <a href="./README.pt-BR.md">🇧🇷 Português</a>
+  <a href="./README.pt-BR.md">🇧🇷 Portuguese</a>
 </p>
 
 </div>
