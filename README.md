@@ -2,11 +2,9 @@
 
 # ARKode
 
-A lightweight desktop tool for generating organized ARK mod spawn codes.
-
 <p>
-  🇺🇸 English
-  <a href="./README.pt-BR.md">🇧🇷 Português</a> |
+  🇺🇸 English |
+  <a href="./README.pt-BR.md">🇧🇷 Português</a>
 </p>
 
 </div>
@@ -15,38 +13,30 @@ A lightweight desktop tool for generating organized ARK mod spawn codes.
 
 ## 🖼️ Preview
 
-### interface
-<img width="1066" height="753" alt="image" src="https://github.com/user-attachments/assets/c7a07bf3-8fac-44e9-8da0-4ae5c0b86a35" />
+### Interface
 
-### Excel imported
-<img width="1914" height="805" alt="image" src="https://github.com/user-attachments/assets/e93571af-f303-491b-8e86-84c3c6366c3e" />
-
-### TXT Imported
-<img width="1918" height="964" alt="image" src="https://github.com/user-attachments/assets/b87f9e7b-0156-48bf-8f2f-b304756890b1" />
-
+<img width="1066" height="753" alt="ARKode interface preview" src="https://github.com/user-attachments/assets/c7a07bf3-8fac-44e9-8da0-4ae5c0b86a35" />
 
 ---
 
 ## 🧠 What is this project?
 
-**ARKode** is a Windows desktop tool created to help ARK modders generate spawn code documentation more easily.
+**ARKode** is a desktop tool used to generate spawn codes for **ARK: Survival Evolved** and **ARK: Survival Ascended**.
 
-The application scans the root folder of an ARK mod, detects supported `.uasset` files, and generates organized spawn codes for items, engrams, wild creatures, and tamed creatures.
-
-It was created to simplify a repetitive task in ARK modding workflows: manually writing and organizing spawn commands for testing, documentation, Steam Workshop pages, Discord servers, or internal mod development.
+It was created to help modders get the spawn codes from their mods without having to write everything manually.
 
 ---
 
 ## 📌 About the project
 
-**ARKode** is focused on generating clean and organized spawn code files for mods from:
+**ARKode** is focused on generating organized spawn code files for mods from:
 
 - **ARK: Survival Evolved**
 - **ARK: Survival Ascended**
 
-The project contains a simple Windows Forms interface where the user can select a mod folder, scan assets, preview detected classes, and export the result as `.txt` and `.xlsx`.
+The project contains a simple and intuitive interface where the user can select the folder where their mod is located. ARKode then scans the assets and exports `.txt` and/or `.xlsx` files.
 
-The main idea is to provide a practical tool for modders who need a fast way to document their mod assets without manually writing every spawn command.
+The main idea is to provide a practical tool for documenting spawn codes without having to write them manually.
 
 ---
 
@@ -59,7 +49,7 @@ The goal of this project is to:
 - Generate organized documentation for items, engrams, and creatures;
 - Export professional Excel files for better readability;
 - Reduce manual work during mod testing and documentation;
-- Create a simple, lightweight, and easy-to-use desktop utility;
+- Create a simple, lightweight, and easy-to-use desktop tool;
 - Serve as a useful open source tool for ARK modding workflows.
 
 ---
@@ -69,8 +59,6 @@ The goal of this project is to:
 - Select the root folder of an ARK mod;
 - Automatically detect the mod name;
 - Detect ARK: Survival Evolved and ARK: Survival Ascended folder structures;
-- Scan `.uasset` files recursively;
-- Detect supported asset types based on naming patterns;
 - Generate spawn codes for:
   - Engrams;
   - Items;
@@ -83,9 +71,7 @@ The goal of this project is to:
   - Engrams;
   - Dinos Wild;
   - Dinos Tamed;
-- Optional filter to exclude assets containing `Base` in the class name;
-- Simple fixed-size desktop interface;
-- Custom application icon.
+- Optional filter to exclude assets containing `Base` in the class name.
 
 ---
 
@@ -101,95 +87,13 @@ ARKode currently detects assets using common ARK modding naming conventions.
 
 ---
 
-## 📁 Supported mod folder structures
-
-### ARK: Survival Evolved
-
-Example:
-
-```txt
-F:\ARKEditor\Projects\ShooterGame\Content\Mods\MyMod
-```
-
-### ARK: Survival Ascended
-
-Example:
-
-```txt
-F:\ARKDevkit\Projects\ShooterGame\Mods\MyMod
-```
-
-ARKode builds Blueprint paths using this format:
-
-```txt
-/Game/Mods/ModName/Folder/AssetName.AssetName
-```
-
----
-
-## 🧾 Example generated codes
-
-### Item spawn code
-
-```txt
-admincheat GiveItem "Blueprint'/Game/Mods/MyMod/Items/PrimalItem_Example.PrimalItem_Example'" 1 1 0
-```
-
-### Wild creature spawn code
-
-```txt
-admincheat SpawnDino "Blueprint'/Game/Mods/MyMod/Dinos/Rex/Rex_Character_BP.Rex_Character_BP'" 500 0 0 120
-```
-
-### Tamed creature spawn code
-
-```txt
-admincheat GMSummon "Rex_Character_BP_C" 120
-```
-
----
-
-## 🖼️ Screenshot placement guide
-
-To keep the repository organized, screenshots should be placed inside:
-
-```txt
-docs/screenshots/
-```
-
-Recommended files:
-
-```txt
-docs/screenshots/app-preview.png
-docs/screenshots/excel-preview.png
-docs/screenshots/generated-files-preview.png
-```
-
-Suggested screenshot sections:
-
-### Application preview
-
-Place a screenshot showing the main ARKode interface after scanning a mod folder.
-
-```md
-![ARKode App Preview](./docs/screenshots/app-preview.png)
-```
-
 ### Excel export preview
 
-Place a screenshot showing the generated `.xlsx` file with formatted sheets, filters, colors, and organized columns.
+<img width="1914" height="805" alt="ARKode Excel export preview" src="https://github.com/user-attachments/assets/e93571af-f303-491b-8e86-84c3c6366c3e" />
 
-```md
-![Excel Export Preview](./docs/screenshots/excel-preview.png)
-```
+### Interface preview after scanning a mod
 
-### Generated files preview
-
-Place a screenshot showing the generated `.txt` and `.xlsx` files inside the selected mod folder.
-
-```md
-![Generated Files Preview](./docs/screenshots/generated-files-preview.png)
-```
+<img width="1062" height="749" alt="ARKode scanned interface preview" src="https://github.com/user-attachments/assets/3a4ecd31-12d4-4e87-83bb-3d9fcf6822ef" />
 
 ---
 
@@ -199,22 +103,22 @@ Place a screenshot showing the generated `.txt` and `.xlsx` files inside the sel
 - Windows Forms
 - .NET
 - ClosedXML
-- Visual Studio
+- Visual Studio 2026
 - Git / GitHub
 
 ---
 
-## 💻 How to download, open, or run this project
+## 💻 How to run this project
 
-To open or run this project from source, follow the steps below.
+### Executable
 
-### Step by step
+1. If you only want to use the application, you can download the executable without downloading the source code.
 
-1. Clone this repository:
+### Source code
 
-```bash
-git clone https://github.com/your-username/ARKode.git
-```
+#### Step by step
+
+1. Clone or download this repository.
 
 2. Open the project folder:
 
@@ -228,11 +132,11 @@ cd ARKode
 ARKode.slnx
 ```
 
-4. Restore NuGet packages if Visual Studio does not restore them automatically.
+4. Restore the NuGet packages if Visual Studio does not restore them automatically.
 
 5. Build the solution.
 
-6. Run the project from Visual Studio.
+6. Run the project through Visual Studio.
 
 ---
 
@@ -274,7 +178,7 @@ Dinos Tamed
 
 ---
 
-## 📁 Basic structure
+## 📁 Project structure
 
 ```txt
 ARKode/
@@ -307,33 +211,8 @@ ARKode/
 ├── ARKode.csproj
 ├── ARKode.slnx
 ├── README.md
-└── README.en.md
+└── README.pt-BR.md
 ```
-
----
-
-## 🚧 Project status
-
-Current status:
-
-- [ ] Initial idea
-- [ ] In development
-- [x] Functional
-- [x] In testing
-- [ ] Finished
-- [ ] Archived
-
----
-
-## 📚 What I learned from this project
-
-- How to create a Windows Forms desktop application;
-- How to organize a C# project using separate folders and classes;
-- How to scan directories and filter files recursively;
-- How to generate ARK spawn codes from file paths and class names;
-- How to support different ARK DevKit folder structures;
-- How to export formatted Excel files using ClosedXML;
-- How to prepare a small desktop tool for GitHub and public use.
 
 ---
 
@@ -348,7 +227,7 @@ Some parts may change over time as new features are added or as the ARK modding 
 If I return to this repository after a long time, I should start by checking:
 
 1. `MainForm.cs` — main application interface;
-2. `Core/SpawnCodeScanner.cs` — asset scanning and spawn code logic;
+2. `Core/SpawnCodeScanner.cs` — asset scanning and spawn code generation logic;
 3. `Core/BlueprintPathBuilder.cs` — Blueprint path generation;
 4. `Exporters/ExcelExporter.cs` — Excel export formatting;
 5. `Models/SpawnEntry.cs` — main data structure used by the app.
@@ -360,31 +239,21 @@ If I return to this repository after a long time, I should start by checking:
 Possible future improvements:
 
 - Add custom output folder selection;
-- Add custom spawn distance settings;
 - Add language selection;
 - Add dark mode;
 - Add configurable Excel colors;
 - Add advanced filters by folder, class, or asset type;
 - Add export presets;
-- Add automatic GitHub release builds;
-- Add support for more ARK naming patterns;
+- Add automatic builds for GitHub Releases;
 - Add a settings file to save user preferences.
-
----
-
-## ⚠️ Important notes
-
-ARKode does not read internal Blueprint data from `.uasset` files.
-
-It works by scanning file names and folder paths, then generating commands based on common ARK modding naming conventions.
-
-Because of that, generated commands should always be tested in-game or inside your modding workflow.
 
 ---
 
 ## ⚖️ Disclaimer
 
-ARKode is an independent fan-made utility created for ARK modding workflows.
+ARKode is an independent tool created for ARK modding workflows.
+
+This tool was inspired by the open source **Ark Spawn Code Generator** created by Anthonys (Dr_Pennysworth#3412): https://github.com/DrPennysworth/ArkSpawnCodeGen
 
 This project is not affiliated with, endorsed by, sponsored by, or officially connected to Studio Wildcard, Snail Games, Unreal Engine, or any official ARK product.
 
@@ -394,6 +263,6 @@ All ARK-related names, trademarks, assets, and references belong to their respec
 
 ## 📄 License
 
-This project is released under the MIT License.
+This is a work based on files by Anthonys (Dr_Pennysworth#3412): https://github.com/DrPennysworth/ArkSpawnCodeGen. All credits are due to him.
 
 See the `LICENSE` file for more information.
