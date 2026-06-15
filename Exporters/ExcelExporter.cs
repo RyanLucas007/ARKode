@@ -65,7 +65,7 @@ namespace ARKode.Exporters
             CreateDataSheet(
                 workbook,
                 "Items",
-                "Items — GiveItem Codes",
+                "Items - GiveItem Codes",
                 $"Total Items: {items.Count}",
                 headers,
                 rows
@@ -103,7 +103,7 @@ namespace ARKode.Exporters
             CreateDataSheet(
                 workbook,
                 "Engrams",
-                "Engrams — Engram Classes",
+                "Engrams - Engram Classes",
                 $"Total Engrams: {engrams.Count}",
                 headers,
                 rows
