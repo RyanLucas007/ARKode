@@ -49,11 +49,14 @@ namespace ARKode
             MinimumSize = Size;
             MaximumSize = Size;
 
-            string iconPath = Path.Combine(AppContext.BaseDirectory, "Assets", "arkode.ico");
-
-            if (File.Exists(iconPath))
+            // Reuse the icon embedded in ARKode.exe; no external icon file needed.
+            try
             {
-                Icon = new Icon(iconPath);
+                Icon = System.Drawing.Icon.ExtractAssociatedIcon(Application.ExecutablePath) ?? Icon;
+            }
+            catch (Exception)
+            {
+                // The default form icon is fine if no associated icon is available.
             }
 
             Label title = new Label
@@ -219,7 +222,8 @@ namespace ARKode
     ReadOnly = true,
     AllowUserToAddRows = false,
     AllowUserToDeleteRows = false,
-    AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill,
+    AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.None,
+    ScrollBars = ScrollBars.Both,
     SelectionMode = DataGridViewSelectionMode.FullRowSelect
 };
 
@@ -253,6 +257,22 @@ namespace ARKode
             Controls.Add(gridPreview);
             Controls.Add(lblStatus);
 
+            // Avoid exporting commands generated with outdated numeric/filter settings.
+            numItemQuantity.ValueChanged += (_, _) => InvalidateScan();
+            numItemQuality.ValueChanged += (_, _) => InvalidateScan();
+            numDinoLevel.ValueChanged += (_, _) => InvalidateScan();
+            chkExcludeBaseAssets.CheckedChanged += (_, _) => InvalidateScan();
+        }
+
+        private void InvalidateScan()
+        {
+            if (_currentEntries.Count == 0)
+                return;
+
+            _currentEntries.Clear();
+            gridPreview.Rows.Clear();
+            btnGenerate.Enabled = false;
+            lblStatus.Text = "Status: Settings changed. Click Scan to refresh the spawn codes.";
         }
 
         private void ConfigureGrid()
@@ -263,8 +283,16 @@ namespace ARKode
             gridPreview.Columns.Add("ClassName", "Class");
             gridPreview.Columns.Add("BlueprintPath", "Blueprint Path");
             gridPreview.Columns.Add("GiveItemCode", "GiveItem");
+            gridPreview.Columns.Add("GfiCode", "GFI");
             gridPreview.Columns.Add("WildSpawnCode", "SpawnDino");
+            gridPreview.Columns.Add("SummonCode", "Summon");
             gridPreview.Columns.Add("GmSummonCode", "GMSummon");
+
+            gridPreview.Columns["Type"].Width = 80;
+            gridPreview.Columns["ClassName"].Width = 230;
+            gridPreview.Columns["BlueprintPath"].Width = 360;
+            foreach (string name in new[] { "GiveItemCode", "GfiCode", "WildSpawnCode", "SummonCode", "GmSummonCode" })
+                gridPreview.Columns[name].Width = 360;
         }
 
         private void BtnBrowse_Click(object? sender, EventArgs e)
@@ -362,7 +390,9 @@ namespace ARKode
                     entry.ClassName,
                     entry.BlueprintPath,
                     entry.GiveItemCode,
+                    entry.GfiCode,
                     entry.WildSpawnCode,
+                    entry.SummonCode,
                     entry.GmSummonCode
                 );
             }

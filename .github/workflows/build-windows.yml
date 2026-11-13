@@ -1,0 +1,35 @@
+name: Build ARKode for Windows
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout sources
+        uses: actions/checkout@v4
+
+      - name: Install .NET 10 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Run spawn path smoke tests
+        run: dotnet run --project Tests/ARKode.SmokeTests/ARKode.SmokeTests.csproj -c Release
+
+      - name: Publish single-file Windows executable
+        run: >-
+          dotnet publish ARKode.csproj -c Release -r win-x64
+          --self-contained false -p:PublishSingleFile=true
+          -p:PublishReadyToRun=false -p:DebugType=None
+          -o release/win-x64
+
+      - name: Upload executable artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ARKode-win-x64
+          path: release/win-x64/*
+          if-no-files-found: error

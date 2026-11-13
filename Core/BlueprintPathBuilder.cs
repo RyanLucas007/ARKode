@@ -1,30 +1,44 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+using ARKode.Models;
 
 namespace ARKode.Core
 {
     public static class BlueprintPathBuilder
     {
-        public static string Build(string modRootPath, string modName, string assetFilePath)
+        /// <summary>
+        /// Converts a physical .uasset filename into its Unreal package object path.
+        /// ASE: Content/Mods/MyMod/Dinos/... -> /Game/Mods/MyMod/Dinos/...
+        /// ASA: Mods/MyMod/Content/Dinos/... -> /MyMod/Dinos/...
+        /// </summary>
+        public static string Build(ArkModInfo modInfo, string assetFilePath)
         {
-            string className = Path.GetFileNameWithoutExtension(assetFilePath);
-            string relativePath = assetFilePath;
+            string relativePath = Path.GetRelativePath(
+                Path.GetFullPath(modInfo.RootPath),
+                Path.GetFullPath(assetFilePath));
 
-            if (assetFilePath.StartsWith(modRootPath, StringComparison.OrdinalIgnoreCase))
+            if (Path.IsPathRooted(relativePath) || relativePath.Equals("..") ||
+                relativePath.StartsWith(".." + Path.DirectorySeparatorChar) ||
+                relativePath.StartsWith(".." + Path.AltDirectorySeparatorChar))
+                throw new ArgumentException("The asset is outside the selected mod folder.", nameof(assetFilePath));
+
+            string normalized = relativePath.Replace('\\', '/');
+
+            if (!normalized.EndsWith(".uasset", StringComparison.OrdinalIgnoreCase))
+                throw new ArgumentException("The asset must be a .uasset file.", nameof(assetFilePath));
+
+            normalized = normalized[..^".uasset".Length];
+
+            if (modInfo.GameType == ArkGameType.SurvivalAscended &&
+                normalized.StartsWith("Content/", StringComparison.OrdinalIgnoreCase))
             {
-                relativePath = assetFilePath.Substring(modRootPath.Length);
+                normalized = normalized["Content/".Length..];
             }
 
-            relativePath = relativePath.TrimStart('\\', '/');
-            relativePath = relativePath.Replace('\\', '/');
+            string assetName = Path.GetFileNameWithoutExtension(assetFilePath);
+            string mountPoint = modInfo.GameType == ArkGameType.SurvivalAscended
+                ? $"/{modInfo.ModName}"
+                : $"/Game/Mods/{modInfo.ModName}";
 
-            if (relativePath.EndsWith(".uasset", StringComparison.OrdinalIgnoreCase))
-            {
-                relativePath = relativePath.Substring(0, relativePath.Length - ".uasset".Length);
-            }
-
-            return $"/Game/Mods/{modName}/{relativePath}.{className}";
+            return $"{mountPoint}/{normalized}.{assetName}";
         }
     }
 }

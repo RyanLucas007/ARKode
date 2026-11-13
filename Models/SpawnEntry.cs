@@ -1,4 +1,4 @@
-﻿namespace ARKode.Models
+namespace ARKode.Models
 {
     public class SpawnEntry
     {
@@ -12,7 +12,11 @@
 
         public string GiveItemCode { get; set; } = string.Empty;
 
+        public string GfiCode { get; set; } = string.Empty;
+
         public string WildSpawnCode { get; set; } = string.Empty;
+
+        public string SummonCode { get; set; } = string.Empty;
 
         public string GmSummonCode { get; set; } = string.Empty;
 

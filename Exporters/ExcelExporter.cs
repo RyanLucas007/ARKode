@@ -1,4 +1,4 @@
-﻿using ARKode.Core;
+using ARKode.Core;
 using ARKode.Models;
 using ClosedXML.Excel;
 using System;
@@ -50,6 +50,7 @@ namespace ARKode.Exporters
                 "Class Name",
                 "Blueprint Path",
                 "GiveItem Code",
+                "GFI Code",
                 "Original Folder"
             };
 
@@ -59,6 +60,7 @@ namespace ARKode.Exporters
                 item.ClassName,
                 item.BlueprintPath,
                 item.GiveItemCode,
+                item.GfiCode,
                 item.OriginalFolder
             }).ToList();
 
@@ -126,6 +128,7 @@ namespace ARKode.Exporters
                 "Dino / Class Name",
                 "Blueprint Path",
                 "Wild SpawnDino Code",
+                "Summon Code",
                 "Original Folder"
             };
 
@@ -135,6 +138,7 @@ namespace ARKode.Exporters
                 dino.ClassName,
                 dino.BlueprintPath,
                 dino.WildSpawnCode,
+                dino.SummonCode,
                 dino.OriginalFolder
             }).ToList();
 
@@ -351,7 +355,10 @@ namespace ARKode.Exporters
                 ws.Column(4).Width = 95;
 
             if (lastColumn >= 5)
-                ws.Column(5).Width = 45;
+                ws.Column(5).Width = 58;
+
+            if (lastColumn >= 6)
+                ws.Column(6).Width = 45;
 
             ws.Rows().Height = 20;
 

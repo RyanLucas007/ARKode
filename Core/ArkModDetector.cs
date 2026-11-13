@@ -1,6 +1,3 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
 using ARKode.Models;
 
 namespace ARKode.Core
@@ -10,42 +7,72 @@ namespace ARKode.Core
         public static ArkModInfo Detect(string folderPath)
         {
             if (string.IsNullOrWhiteSpace(folderPath))
-                throw new ArgumentException("A pasta do mod não foi informada.");
+                throw new ArgumentException("The mod folder was not specified.");
 
-            if (!Directory.Exists(folderPath))
-                throw new DirectoryNotFoundException("A pasta informada não existe");
+            string root = Path.GetFullPath(folderPath);
 
-            string normalizedPath = folderPath.Replace("\\", "/").ToLowerInvariant();
+            if (!Directory.Exists(root))
+                throw new DirectoryNotFoundException("The selected folder does not exist.");
 
-            ArkGameType gameType = ArkGameType.Unknown;
+            // Allow selecting either the plugin folder or its Content subfolder.
+            if (Path.GetFileName(Path.TrimEndingDirectorySeparator(root))
+                .Equals("Content", StringComparison.OrdinalIgnoreCase))
+            {
+                string? parent = Directory.GetParent(root)?.FullName;
+                if (parent is not null &&
+                    (Directory.EnumerateFiles(parent, "*.uplugin", SearchOption.TopDirectoryOnly).Any()
+                     || Normalize(parent).Contains("/shootergame/mods/")))
+                {
+                    root = parent;
+                }
+            }
+
+            string normalizedPath = Normalize(root);
+            ArkGameType gameType;
 
             if (normalizedPath.Contains("/content/mods/"))
             {
                 gameType = ArkGameType.SurvivalEvolved;
             }
-            else if (normalizedPath.Contains("/shootergame/mods/"))
+            else if (normalizedPath.Contains("/shootergame/mods/") ||
+                     Directory.EnumerateFiles(root, "*.uplugin", SearchOption.TopDirectoryOnly).Any())
             {
                 gameType = ArkGameType.SurvivalAscended;
             }
+            else
+            {
+                gameType = ArkGameType.Unknown;
+            }
 
-            string modName = new DirectoryInfo(folderPath).Name;
+            string modName = Path.GetFileName(Path.TrimEndingDirectorySeparator(root));
+
+            // ASA plugins mount under /<PluginName>/, which can differ from the display name.
+            if (gameType == ArkGameType.SurvivalAscended)
+            {
+                string? descriptor = Directory
+                    .EnumerateFiles(root, "*.uplugin", SearchOption.TopDirectoryOnly)
+                    .OrderBy(x => x, StringComparer.OrdinalIgnoreCase)
+                    .FirstOrDefault();
+
+                if (descriptor is not null)
+                    modName = Path.GetFileNameWithoutExtension(descriptor);
+            }
 
             return new ArkModInfo
             {
-                RootPath = folderPath,
+                RootPath = root,
                 ModName = modName,
                 GameType = gameType
             };
         }
 
-        public static string GetGameTypeName(ArkGameType gameType)
+        private static string Normalize(string value) => value.Replace('\\', '/').ToLowerInvariant();
+
+        public static string GetGameTypeName(ArkGameType gameType) => gameType switch
         {
-            return gameType switch
-            {
-                ArkGameType.SurvivalEvolved => "Ark Survival Evolved",
-                ArkGameType.SurvivalAscended => "Ark Survival Ascended",
-                _ => "Desconhecido"
-            };
-        }
+            ArkGameType.SurvivalEvolved => "ARK: Survival Evolved",
+            ArkGameType.SurvivalAscended => "ARK: Survival Ascended",
+            _ => "Unknown (using ASE-style paths)"
+        };
     }
 }

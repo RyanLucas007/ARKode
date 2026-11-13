@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
@@ -9,10 +9,10 @@
     <ApplicationIcon>Assets\ARKode.ico</ApplicationIcon>
   </PropertyGroup>
 
+  <!-- Tests are a separate console project and must not be compiled into WinForms. -->
   <ItemGroup>
-    <Content Include="Assets\ARKode.ico">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
+    <Compile Remove="Tests/**/*.cs" />
+    <None Remove="Tests/**/obj/**" />
   </ItemGroup>
 
   <ItemGroup>

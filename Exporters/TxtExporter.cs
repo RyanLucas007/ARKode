@@ -1,4 +1,4 @@
-﻿using ARKode.Core;
+using ARKode.Core;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -54,6 +54,7 @@ namespace ARKode.Exporters
             {
                 sb.AppendLine(entry.ClassName);
                 sb.AppendLine(entry.GiveItemCode);
+                sb.AppendLine(entry.GfiCode);
                 sb.AppendLine();
             }
         }
@@ -67,6 +68,7 @@ namespace ARKode.Exporters
             {
                 sb.AppendLine(entry.ClassName);
                 sb.AppendLine(entry.WildSpawnCode);
+                sb.AppendLine(entry.SummonCode);
                 sb.AppendLine();
             }
         }

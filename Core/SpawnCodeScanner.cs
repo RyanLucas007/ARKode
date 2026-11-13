@@ -1,4 +1,4 @@
-﻿using ARKode.Models;
+using ARKode.Models;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -17,8 +17,16 @@ namespace ARKode.Core
         {
             List<SpawnEntry> entries = new List<SpawnEntry>();
 
+            // ASA plugin assets normally live inside the plugin's physical Content folder.
+            // Scan there to avoid treating non-content plugin files as spawnable assets.
+            string contentFolder = Path.Combine(modInfo.RootPath, "Content");
+            string scanRoot = modInfo.GameType == ArkGameType.SurvivalAscended &&
+                              Directory.Exists(contentFolder)
+                ? contentFolder
+                : modInfo.RootPath;
+
             string[] assetFiles = Directory.GetFiles(
-                modInfo.RootPath,
+                scanRoot,
                 "*.uasset",
                 SearchOption.AllDirectories
             );
@@ -33,11 +41,7 @@ namespace ARKode.Core
                 if (excludeBaseAssets && className.Contains("Base", StringComparison.OrdinalIgnoreCase))
                     continue;
 
-                string blueprintPath = BlueprintPathBuilder.Build(
-                    modInfo.RootPath,
-                    modInfo.ModName,
-                    file
-                );
+                string blueprintPath = BlueprintPathBuilder.Build(modInfo, file);
 
                 string originalFolder = GetOriginalFolder(modInfo.RootPath, file);
                 FolderGroups groups = GetFolderGroups(originalFolder);
@@ -197,6 +201,8 @@ namespace ARKode.Core
                 ClassName = className,
                 BlueprintPath = blueprintPath,
                 GiveItemCode = giveItemCode,
+                // GFI is convenient, but full GiveItem is more precise if names collide.
+                GfiCode = $"admincheat GFI {className}_C {itemQuantity} {itemQuality} 0",
                 ClassGroup = groups.ClassGroup,
                 SubGroup = groups.SubGroup,
                 OriginalFolder = originalFolder
@@ -222,6 +228,8 @@ namespace ARKode.Core
                 ClassName = className,
                 BlueprintPath = blueprintPath,
                 WildSpawnCode = wildSpawnCode,
+                // Summon uses a short class name and spawns a random-level wild creature.
+                SummonCode = $"admincheat Summon {className}_C",
                 GmSummonCode = gmSummonCode,
                 ClassGroup = groups.ClassGroup,
                 SubGroup = groups.SubGroup,

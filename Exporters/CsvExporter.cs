@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 using ARKode.Models;
@@ -17,8 +17,10 @@ namespace ARKode.Exporters
                 "Class Name;" + 
                 "Blueprint Path;" + 
                 "Engram Class;" + 
-                "GiveItem Code;" + 
-                "Wild SpawnDino Code;" + 
+                "GiveItem Code;" +
+                "GFI Code;" +
+                "Wild SpawnDino Code;" +
+                "Summon Code;" + 
                 "GMSummon Code"
             );
 
@@ -30,7 +32,9 @@ namespace ARKode.Exporters
                     Csv(entry.BlueprintPath) + ";" +
                     Csv(entry.EngramClass) + ";" +
                     Csv(entry.GiveItemCode) + ";" +
+                    Csv(entry.GfiCode) + ";" +
                     Csv(entry.WildSpawnCode) + ";" +
+                    Csv(entry.SummonCode) + ";" +
                     Csv(entry.GmSummonCode)
                 );
             }
